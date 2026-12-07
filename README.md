@@ -10,10 +10,10 @@
 ```bash
 git clone git@github.com:gadjed/StarshipTroopers.git
 cd StarshipTroopers
-./start_me.sh                   # ставить залежності й відкриває http://localhost:5173
+./start_me.sh                   # ставить залежності й запускає на http://192.168.0.6:3001
 ```
 
-Без скрипта: `npm install && npm run dev`. Інший порт: `./start_me.sh 8080`.
+Без скрипта: `npm install && npm run dev`. Інша адреса чи порт: `./start_me.sh 0.0.0.0 8080`.
 Production-збірка: `npm run build` (результат у `dist/`, переглянути — `npm run preview`).
 
 Перші ~2 с після завантаження — «ПРОГРІВ СИМУЛЯЦІЇ» (прогрів JIT, див. нижче).

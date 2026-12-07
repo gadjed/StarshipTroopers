@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Запуск прототипу «Орда»: ставить залежності (якщо треба) і стартує dev-сервер.
-# Використання: ./start_me.sh [порт]   (за замовчуванням 5173)
+# Запуск dev-сервера «Орда» у локальній мережі.
+# Використання: ./start_me.sh [хост] [порт]   (за замовчуванням 192.168.0.6:3001)
 set -euo pipefail
 
 cd "$(dirname "$0")"
-PORT="${1:-5173}"
+HOST="${1:-192.168.0.6}"
+PORT="${2:-3001}"
 
 if ! command -v npm >/dev/null 2>&1; then
   echo "Потрібен Node.js з npm: https://nodejs.org" >&2
@@ -18,6 +19,5 @@ if [ ! -d node_modules ] || [ package.json -nt node_modules ]; then
   touch node_modules
 fi
 
-URL="http://localhost:${PORT}/"
-echo "▶ Запускаю на ${URL} (Ctrl+C — зупинити)"
-exec npx vite --port "$PORT" --strictPort --open
+echo "▶ Запускаю на http://${HOST}:${PORT}/ (Ctrl+C — зупинити)"
+exec npx vite --host "$HOST" --port "$PORT" --strictPort
